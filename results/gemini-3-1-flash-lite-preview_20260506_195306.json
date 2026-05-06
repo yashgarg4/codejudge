@@ -1,0 +1,162 @@
+[
+  {
+    "problem_id": "hard_001",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(text1: str, text2: str) -> int:\n    n, m = len(text1), len(text2)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    \n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n                \n    return dp[n][m]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The provided code is a standard, optimal implementation of the Longest Common Subsequence (LCS) problem using dynamic programming.\n\n1. Readability and naming (25/25): The code is clean, follows standard Python conventions, and uses descriptive variable names (`n`, `m`, `dp`, `text1`, `text2`).\n2. Edge case handling (25/25): The code correctly handles empty strings (returns 0) and strings with no common characters (returns 0) due to the initialization of the DP table with zeros.\n3. Algorithmic efficiency (25/25): The time complexity is O(n*m) and space complexity is O(n*m), which is the standard optimal approach for this problem.\n4. Absence of unnecessary complexity (25/25): The implementation is concise and avoids redundant logic. While space optimization to O(min(n, m)) is possible, the O(n*m) approach is the canonical solution and is not considered \"unnecessarily complex.\"\n\nOverall, this is an excellent implementation.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. It uses the same dynamic programming approach to find the length of the longest common subsequence. The only difference is the variable naming (swapping `n` and `m` for the lengths of `text1` and `text2`), which does not affect the correctness or the logic of the algorithm. Both solutions have a time complexity of O(m*n) and a space complexity of O(m*n)."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:43:52.848820"
+  },
+  {
+    "problem_id": "hard_002",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str, wordDict: list) -> bool:\n    word_set = set(wordDict)\n    n = len(s)\n    dp = [False] * (n + 1)\n    dp[0] = True\n    \n    for i in range(1, n + 1):\n        for j in range(i):\n            if dp[j] and s[j:i] in word_set:\n                dp[i] = True\n                break\n                \n    return dp[n]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "1. Readability and clean variable naming (25/25): The code is clean, follows PEP 8 conventions, and uses descriptive variable names.\n2. Correct edge case handling (25/25): The code correctly handles empty strings (returns True, which is standard for this problem), strings not in the dictionary, and empty dictionaries.\n3. Algorithmic efficiency (25/25): The solution uses dynamic programming with a time complexity of O(n^2) and space complexity of O(n + m) (where m is the number of words in the dictionary). This is the optimal approach for the standard Word Break problem.\n4. Absence of unnecessary complexity (25/25): The implementation is concise and avoids redundant operations. Using a set for `wordDict` lookups is the correct optimization.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. Both use the same dynamic programming approach with a time complexity of O(n^2) and space complexity of O(n). The logic, variable initialization, and loop structures are effectively the same."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:44:48.884128"
+  },
+  {
+    "problem_id": "hard_003",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(coins: list, amount: int) -> int:\n    if amount < 0:\n        return -1\n    if amount == 0:\n        return 0\n    \n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    \n    for coin in coins:\n        for i in range(coin, amount + 1):\n            if dp[i - coin] + 1 < dp[i]:\n                dp[i] = dp[i - coin] + 1\n                \n    return int(dp[amount]) if dp[amount] != float('inf') else -1",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "1. Readability (25/25): The code is clean, follows PEP 8 conventions, and uses descriptive variable names. The logic is easy to follow.\n2. Edge case handling (25/25): The function correctly handles negative amounts, zero amount, and cases where the amount cannot be reached (returning -1).\n3. Algorithmic efficiency (25/25): The solution uses the standard dynamic programming approach for the Coin Change problem with a time complexity of O(amount * len(coins)) and space complexity of O(amount), which is optimal for this problem.\n4. Absence of unnecessary complexity (25/25): The code is concise and avoids redundant operations. It uses a standard DP array approach without any unnecessary overhead.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. It correctly implements the dynamic programming approach for the coin change problem. The added checks for `amount < 0` and `amount == 0` are safe additions, and the logic inside the nested loops is equivalent to the reference solution's `min()` function. The final return statement correctly handles the infinity case."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:45:45.942253"
+  },
+  {
+    "problem_id": "hard_004",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(grid: list) -> int:\n    if not grid or not grid[0]:\n        return 0\n    \n    rows, cols = len(grid), len(grid[0])\n    count = 0\n    \n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] == '0':\n            return\n        grid[r][c] = '0'\n        dfs(r + 1, c)\n        dfs(r - 1, c)\n        dfs(r, c + 1)\n        dfs(r, c - 1)\n        \n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1':\n                count += 1\n                dfs(r, c)\n                \n    return count",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "1. Readability and clean variable naming (25/25): The code is clean, follows standard Python conventions, and uses descriptive variable names.\n2. Correct edge case handling (25/25): The function correctly handles empty grids, grids with no land, and grids with all land.\n3. Algorithmic efficiency (25/25): The algorithm uses DFS to visit each cell at most once, resulting in O(M*N) time complexity, which is optimal for this problem.\n4. Absence of unnecessary complexity (25/25): The implementation is concise and idiomatic. It uses recursion effectively without redundant checks or complex data structures.\n\nOne minor note: The function modifies the input `grid` in-place. While this is a common pattern for this specific problem to save space, it is worth noting as a side effect. However, it does not detract from the quality of the implementation itself.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. Both use a Depth-First Search (DFS) approach to traverse the grid and mark visited land cells ('1') as water ('0') to count the number of connected components (islands). The submitted solution includes an additional check for empty inner lists (`not grid[0]`), which makes it slightly more robust than the reference solution, though both handle the core logic correctly. The logic for counting and traversing is identical."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:46:47.506136"
+  },
+  {
+    "problem_id": "hard_005",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(height: list) -> int:\n    if not height:\n        return 0\n    \n    left, right = 0, len(height) - 1\n    left_max, right_max = height[left], height[right]\n    water = 0\n    \n    while left < right:\n        if left_max < right_max:\n            left += 1\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]\n        else:\n            right -= 1\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]\n            \n    return water",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "1. Readability and clean variable naming (25/25): The code is clean, follows PEP 8 conventions, and uses descriptive variable names.\n2. Correct edge case handling (25/25): The function correctly handles empty lists, lists with one or two elements, and lists with zero or negative values (though elevation maps are typically non-negative, the logic holds).\n3. Algorithmic efficiency (25/25): The solution uses the two-pointer approach, which is optimal with O(n) time complexity and O(1) space complexity.\n4. Absence of unnecessary complexity (25/25): The implementation is concise and avoids redundant calculations or auxiliary data structures. It is the standard, most efficient way to solve the \"Trapping Rain Water\" problem.",
+      "correctness": "The submitted solution implements the standard two-pointer approach for the \"Trapping Rain Water\" problem. It is functionally identical to the reference solution in terms of logic and time/space complexity (O(n) time, O(1) space). \n\nThe slight difference in implementation (updating `left_max`/`right_max` before or after the calculation) is mathematically equivalent because when `left_max < right_max`, the current `height[left]` is guaranteed to be less than or equal to `left_max` (or it becomes the new `left_max`, resulting in `water += 0`), which correctly calculates the trapped water. Both solutions correctly handle empty lists and edge cases."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:47:41.413501"
+  },
+  {
+    "problem_id": "hard_006",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(word1: str, word2: str) -> int:\n    m, n = len(word1), len(word2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if word1[i - 1] == word2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i - 1][j],    # Deletion\n                                   dp[i][j - 1],    # Insertion\n                                   dp[i - 1][j - 1] # Substitution\n                                  )\n    return dp[m][n]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The provided code implements the classic Levenshtein distance algorithm using dynamic programming.\n\n1. Readability and naming (25/25): The code is clean, follows standard Python conventions, and uses descriptive variable names (m, n, dp). The logic is easy to follow.\n2. Edge case handling (25/25): The algorithm correctly handles empty strings (m=0 or n=0) via the initialization loops, which correctly set the distance to the length of the other string.\n3. Algorithmic efficiency (25/25): The time complexity is O(m*n) and space complexity is O(m*n), which is optimal for the standard DP approach to this problem.\n4. Absence of unnecessary complexity (25/25): The implementation is concise and avoids redundant operations. It is a textbook implementation of the edit distance algorithm.\n\nOverall, this is an excellent, standard implementation.",
+      "correctness": "The submitted solution is identical to the reference solution in logic, structure, and implementation. It correctly implements the Levenshtein distance algorithm using dynamic programming."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:49:01.777914"
+  },
+  {
+    "problem_id": "hard_007",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str, p: str) -> bool:\n    m, n = len(s), len(p)\n    dp = [[False] * (n + 1) for _ in range(m + 1)]\n    dp[0][0] = True\n    \n    for j in range(2, n + 1):\n        if p[j - 1] == '*':\n            dp[0][j] = dp[0][j - 2]\n            \n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if p[j - 1] == '.' or p[j - 1] == s[i - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            elif p[j - 1] == '*':\n                dp[i][j] = dp[i][j - 2]\n                if p[j - 2] == '.' or p[j - 2] == s[i - 1]:\n                    dp[i][j] = dp[i][j] or dp[i - 1][j]\n                    \n    return dp[m][n]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The provided code is a standard, highly efficient dynamic programming implementation for the classic \"Regular Expression Matching\" problem.\n\n1. Readability and naming (25/25): The variable names `m`, `n`, `s`, `p`, and `dp` are standard for this specific algorithm. The logic is clean and easy to follow.\n2. Edge case handling (25/25): The code correctly handles empty strings, patterns like `a*`, `.*`, and complex combinations. The initialization of the DP table for empty string vs. pattern (e.g., `a*b*`) is handled correctly.\n3. Algorithmic efficiency (25/25): The time complexity is O(m*n) and space complexity is O(m*n), which is optimal for this DP approach.\n4. Absence of unnecessary complexity (25/25): The code is concise and avoids redundant checks. It is a textbook implementation of the optimal solution.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. Both use dynamic programming to solve the regular expression matching problem with '.' and '*' support. The logic for handling the base cases (empty string/pattern) and the transitions for characters and '*' are the same. The code structure and complexity are also identical."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:50:03.238052"
+  },
+  {
+    "problem_id": "hard_008",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(heights: list) -> int:\n    stack = []\n    max_area = 0\n    heights.append(0)\n    \n    for i, h in enumerate(heights):\n        while stack and heights[stack[-1]] > h:\n            height = heights[stack.pop()]\n            width = i if not stack else i - stack[-1] - 1\n            max_area = max(max_area, height * width)\n        stack.append(i)\n    \n    heights.pop()\n    return max_area",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "1. Readability and clean variable naming (25/25): The code is clean, follows standard Python conventions, and uses descriptive variable names (`stack`, `max_area`, `heights`, `h`).\n\n2. Correct edge case handling (25/25): The function correctly handles empty lists (returns 0), lists with a single element, and lists with zeros. The use of `heights.append(0)` is a clever and standard way to flush the stack at the end of the iteration, and the subsequent `pop()` restores the input list to its original state, which is good practice.\n\n3. Algorithmic efficiency (25/25): The solution uses the monotonic stack approach, which achieves O(n) time complexity as each element is pushed and popped from the stack exactly once. Space complexity is O(n) for the stack. This is the optimal approach for this problem.\n\n4. Absence of unnecessary complexity or redundant code (25/25): The code is concise and avoids redundant operations. The logic is tight and idiomatic.\n\nOverall, this is an excellent implementation of the Largest Rectangle in Histogram problem.",
+      "correctness": "The submitted solution correctly implements the standard monotonic stack algorithm for the \"Largest Rectangle in Histogram\" problem. \n\n- It uses a stack to store indices of increasing heights.\n- It appends a 0 to the end of the list to ensure all remaining bars in the stack are processed at the end.\n- The logic for calculating the area (`height * width`) is correct: `height` is the popped height, and `width` is calculated based on the current index `i` and the new top of the stack (or `i` if the stack is empty).\n- It correctly cleans up the input list by popping the appended 0, maintaining the original state of the input list (though this is a side effect, it doesn't affect the correctness of the return value).\n\nThe logic is functionally equivalent to the reference solution, just using a slightly different implementation style (storing indices vs. storing tuples of (index, height)). Both are O(n) time and O(n) space."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:51:08.089603"
+  },
+  {
+    "problem_id": "hard_009",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(values: list) -> list:\n    if not values:\n        return []\n\n    class TreeNode:\n        def __init__(self, val=0, left=None, right=None):\n            self.val = val\n            self.left = left\n            self.right = right\n\n    def serialize(root):\n        if not root:\n            return \"\"\n        res = []\n        queue = [root]\n        while queue:\n            node = queue.pop(0)\n            if node:\n                res.append(str(node.val))\n                queue.append(node.left)\n                queue.append(node.right)\n            else:\n                res.append(\"None\")\n        while res and res[-1] == \"None\":\n            res.pop()\n        return \",\".join(res)\n\n    def deserialize(data):\n        if not data:\n            return None\n        nodes = data.split(\",\")\n        root = TreeNode(int(nodes[0]))\n        queue = [root]\n        i = 1\n        while queue and i < len(nodes):\n            node = queue.pop(0)\n            if nodes[i] != \"None\":\n                node.left = TreeNode(int(nodes[i]))\n                queue.append(node.left)\n            i += 1\n            if i < len(nodes) and nodes[i] != \"None\":\n                node.right = TreeNode(int(nodes[i]))\n                queue.append(node.right)\n            i += 1\n        return root\n\n    def build_tree_from_list(vals):\n        if not vals:\n            return None\n        root = TreeNode(vals[0])\n        queue = [root]\n        i = 1\n        while queue and i < len(vals):\n            node = queue.pop(0)\n            if i < len(vals) and vals[i] is not None:\n                node.left = TreeNode(vals[i])\n                queue.append(node.left)\n            i += 1\n            if i < len(vals) and vals[i] is not None:\n                node.right = TreeNode(vals[i])\n                queue.append(node.right)\n            i += 1\n        return root\n\n    def get_level_order(root):\n        if not root:\n            return []\n        res = []\n        queue = [root]\n        while queue:\n            node = queue.pop(0)\n            if node:\n                res.append(node.val)\n                queue.append(node.left)\n                queue.append(node.right)\n            else:\n                res.append(None)\n        while res and res[-1] is None:\n            res.pop()\n        return res\n\n    tree = build_tree_from_list(values)\n    serialized = serialize(tree)\n    deserialized = deserialize(serialized)\n    return get_level_order(deserialized)",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 60.0,
+    "correctness_score": 85.0,
+    "composite_score": 0.89,
+    "judge_reasoning": {
+      "quality": "The code is functional and logically sound, but it suffers from significant redundancy and inefficiency.\n\n1. Readability (20/25): The code is well-structured and easy to follow. Variable naming is clear.\n2. Edge case handling (20/25): Handles empty lists and basic tree structures correctly. However, it doesn't explicitly handle cases where the input list might contain `None` values in the middle of the list (though the logic generally holds).\n3. Algorithmic efficiency (10/25): The code is highly inefficient. It performs four separate traversals/reconstructions (build, serialize, deserialize, get_level_order). Furthermore, using `queue.pop(0)` on a standard Python list is an O(N) operation, making the overall complexity O(N^2) for tree operations. A `collections.deque` should have been used.\n4. Absence of unnecessary complexity (10/25): The code is extremely redundant. The `serialize`/`deserialize` steps are entirely unnecessary for the stated goal of returning the level-order traversal of the tree represented by the input list. The function could have simply been `return values` (after cleaning trailing Nones), or at most, a single build-and-traverse pass. The current implementation performs a massive amount of unnecessary work.\n\nOverall, while the code works, it demonstrates a lack of understanding of the problem's requirements by over-engineering the solution with redundant serialization steps.",
+      "correctness": "The submitted solution correctly implements the logic required: building a tree from a list, serializing it to a string, deserializing it back to a tree, and returning the level-order traversal. \n\nHowever, there is a subtle bug in the submitted solution's `deserialize` function: it assumes the root value is always an integer (`int(nodes[0])`). If the input list contains `None` as the first element (which is valid for an empty tree or a tree where the root is None), the `deserialize` function will raise a `ValueError` or `IndexError`. The reference solution handles `None` at the root correctly. \n\nAdditionally, the submitted solution uses `pop(0)` on a list, which is O(n) per operation, making the overall complexity O(n^2) for the queue operations, whereas the reference solution uses `collections.deque` for O(1) pops, resulting in O(n) complexity. \n\nDespite these issues, it correctly handles standard non-empty binary tree inputs. Given the constraints and the logic, it is mostly correct but less efficient and slightly less robust than the reference."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:52:12.882969"
+  },
+  {
+    "problem_id": "hard_010",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(words: list) -> str:\n    if not words:\n        return \"\"\n    \n    adj = {char: set() for word in words for char in word}\n    in_degree = {char: 0 for char in adj}\n    \n    for i in range(len(words) - 1):\n        w1, w2 = words[i], words[i+1]\n        min_len = min(len(w1), len(w2))\n        if len(w1) > len(w2) and w1[:min_len] == w2[:min_len]:\n            return \"\"\n        for j in range(min_len):\n            if w1[j] != w2[j]:\n                if w2[j] not in adj[w1[j]]:\n                    adj[w1[j]].add(w2[j])\n                    in_degree[w2[j]] += 1\n                break\n                \n    queue = [char for char in in_degree if in_degree[char] == 0]\n    result = []\n    \n    import collections\n    q = collections.deque(queue)\n    \n    while q:\n        curr = q.popleft()\n        result.append(curr)\n        for neighbor in adj[curr]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                q.append(neighbor)\n                \n    if len(result) < len(adj):\n        return \"\"\n        \n    return \"\".join(result)",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is an excellent implementation of the Alien Dictionary problem using Kahn's algorithm for topological sorting.\n\n1. Readability (25/25): The code is clean, well-structured, and uses descriptive variable names. The logic flow is easy to follow.\n2. Edge Case Handling (25/25): It correctly handles empty input, cases where a prefix is longer than the word following it (e.g., [\"abc\", \"ab\"]), and cycles (invalid orderings).\n3. Algorithmic Efficiency (25/25): The time complexity is O(C), where C is the total number of characters in all words, which is optimal. Space complexity is O(U + min(U^2, N)), where U is the number of unique characters and N is the number of words.\n4. Absence of Unnecessary Complexity (20/25): The code is very efficient. The only minor critique is the redundant import inside the function body and the slightly redundant initialization of the queue (creating a list then converting to a deque), but these are negligible.\n\nOverall, this is a high-quality, production-ready solution.",
+      "correctness": "The submitted solution is functionally identical to the reference solution. Both implement Kahn's algorithm for topological sorting to determine the character order. They correctly handle the edge case where a longer word appears before a shorter word with the same prefix (e.g., [\"abc\", \"ab\"]), and they correctly detect cycles (which would result in a topological sort length shorter than the number of unique characters). The logic for building the graph and calculating in-degrees is correct in both. The submitted solution is slightly more verbose but logically equivalent."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-06T19:53:05.682360"
+  }
+]

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "easy_001",
+    "title": "Reverse String",
+    "description": "Write a function `solution(s: str) -> str` that returns the reverse of the input string.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"hello\"", "output": "\"olleh\""},
+      {"input": "\"abcde\"", "output": "\"edcba\""}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('hello') == 'olleh'"},
+      {"test_code": "assert solution('') == ''"},
+      {"test_code": "assert solution('a') == 'a'"},
+      {"test_code": "assert solution('abcde') == 'edcba'"},
+      {"test_code": "assert solution('racecar') == 'racecar'"}
+    ],
+    "reference_solution": "def solution(s: str) -> str:\n    return s[::-1]"
+  },
+  {
+    "id": "easy_002",
+    "title": "Sum of List",
+    "description": "Write a function `solution(nums: list) -> int` that returns the sum of all integers in the list.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[1, 2, 3, 4, 5]", "output": "15"},
+      {"input": "[0, -1, 1]", "output": "0"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1, 2, 3, 4, 5]) == 15"},
+      {"test_code": "assert solution([]) == 0"},
+      {"test_code": "assert solution([-1, -2, -3]) == -6"},
+      {"test_code": "assert solution([0]) == 0"},
+      {"test_code": "assert solution([100, 200, 300]) == 600"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    return sum(nums)"
+  },
+  {
+    "id": "easy_003",
+    "title": "FizzBuzz",
+    "description": "Write a function `solution(n: int) -> list` that returns a list of strings from 1 to n (inclusive). For multiples of 3 use 'Fizz', for multiples of 5 use 'Buzz', for multiples of both use 'FizzBuzz', otherwise use the number as a string.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "5", "output": "['1', '2', 'Fizz', '4', 'Buzz']"},
+      {"input": "15", "output": "['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz']"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(1) == ['1']"},
+      {"test_code": "assert solution(3) == ['1', '2', 'Fizz']"},
+      {"test_code": "assert solution(5) == ['1', '2', 'Fizz', '4', 'Buzz']"},
+      {"test_code": "assert solution(15)[-1] == 'FizzBuzz'"},
+      {"test_code": "assert solution(15)[2] == 'Fizz' and solution(15)[4] == 'Buzz'"}
+    ],
+    "reference_solution": "def solution(n: int) -> list:\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append('FizzBuzz')\n        elif i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        else:\n            result.append(str(i))\n    return result"
+  },
+  {
+    "id": "easy_004",
+    "title": "Palindrome Check",
+    "description": "Write a function `solution(s: str) -> bool` that returns True if the string is a palindrome (reads the same forwards and backwards), False otherwise. Ignore case.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"racecar\"", "output": "True"},
+      {"input": "\"hello\"", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('racecar') == True"},
+      {"test_code": "assert solution('hello') == False"},
+      {"test_code": "assert solution('') == True"},
+      {"test_code": "assert solution('A') == True"},
+      {"test_code": "assert solution('Racecar') == True"}
+    ],
+    "reference_solution": "def solution(s: str) -> bool:\n    s = s.lower()\n    return s == s[::-1]"
+  },
+  {
+    "id": "easy_005",
+    "title": "Count Vowels",
+    "description": "Write a function `solution(s: str) -> int` that counts the number of vowels (a, e, i, o, u) in the string. Case-insensitive.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"hello world\"", "output": "3"},
+      {"input": "\"rhythm\"", "output": "0"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('hello world') == 3"},
+      {"test_code": "assert solution('') == 0"},
+      {"test_code": "assert solution('AEIOU') == 5"},
+      {"test_code": "assert solution('rhythm') == 0"},
+      {"test_code": "assert solution('beautiful') == 5"}
+    ],
+    "reference_solution": "def solution(s: str) -> int:\n    return sum(1 for c in s.lower() if c in 'aeiou')"
+  },
+  {
+    "id": "easy_006",
+    "title": "Flatten List",
+    "description": "Write a function `solution(nested: list) -> list` that flattens a one-level nested list into a single flat list.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[[1, 2], [3, 4], [5]]", "output": "[1, 2, 3, 4, 5]"},
+      {"input": "[[], [1], [2, 3]]", "output": "[1, 2, 3]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([[1, 2], [3, 4], [5]]) == [1, 2, 3, 4, 5]"},
+      {"test_code": "assert solution([[], [], []]) == []"},
+      {"test_code": "assert solution([[1]]) == [1]"},
+      {"test_code": "assert solution([[], [1], [2, 3]]) == [1, 2, 3]"},
+      {"test_code": "assert solution([[1, 2, 3], [4, 5, 6]]) == [1, 2, 3, 4, 5, 6]"}
+    ],
+    "reference_solution": "def solution(nested: list) -> list:\n    return [item for sublist in nested for item in sublist]"
+  },
+  {
+    "id": "easy_007",
+    "title": "Celsius to Fahrenheit",
+    "description": "Write a function `solution(celsius: float) -> float` that converts Celsius to Fahrenheit. Formula: F = C * 9/5 + 32. Round to 2 decimal places.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "0", "output": "32.0"},
+      {"input": "100", "output": "212.0"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(0) == 32.0"},
+      {"test_code": "assert solution(100) == 212.0"},
+      {"test_code": "assert solution(-40) == -40.0"},
+      {"test_code": "assert solution(37) == 98.6"},
+      {"test_code": "assert solution(25) == 77.0"}
+    ],
+    "reference_solution": "def solution(celsius: float) -> float:\n    return round(celsius * 9 / 5 + 32, 2)"
+  },
+  {
+    "id": "easy_008",
+    "title": "Find Maximum",
+    "description": "Write a function `solution(nums: list) -> int` that returns the maximum value in a non-empty list of integers without using the built-in max() function.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[3, 1, 4, 1, 5, 9, 2, 6]", "output": "9"},
+      {"input": "[-5, -1, -3]", "output": "-1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([3, 1, 4, 1, 5, 9, 2, 6]) == 9"},
+      {"test_code": "assert solution([-5, -1, -3]) == -1"},
+      {"test_code": "assert solution([42]) == 42"},
+      {"test_code": "assert solution([1, 1, 1]) == 1"},
+      {"test_code": "assert solution([0, 100, 50]) == 100"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    current_max = nums[0]\n    for n in nums[1:]:\n        if n > current_max:\n            current_max = n\n    return current_max"
+  },
+  {
+    "id": "easy_009",
+    "title": "Remove Duplicates",
+    "description": "Write a function `solution(nums: list) -> list` that removes duplicates from a list while preserving the original order of first appearances.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[1, 2, 2, 3, 4, 4, 5]", "output": "[1, 2, 3, 4, 5]"},
+      {"input": "[1, 1, 1, 1]", "output": "[1]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1, 2, 2, 3, 4, 4, 5]) == [1, 2, 3, 4, 5]"},
+      {"test_code": "assert solution([1, 1, 1, 1]) == [1]"},
+      {"test_code": "assert solution([]) == []"},
+      {"test_code": "assert solution([3, 1, 2, 1, 3]) == [3, 1, 2]"},
+      {"test_code": "assert solution([1, 2, 3]) == [1, 2, 3]"}
+    ],
+    "reference_solution": "def solution(nums: list) -> list:\n    seen = set()\n    result = []\n    for n in nums:\n        if n not in seen:\n            seen.add(n)\n            result.append(n)\n    return result"
+  },
+  {
+    "id": "easy_010",
+    "title": "Two Sum",
+    "description": "Write a function `solution(nums: list, target: int) -> list` that returns the indices of the two numbers that add up to target. Each input has exactly one solution. Return indices in ascending order.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[2, 7, 11, 15], target=9", "output": "[0, 1]"},
+      {"input": "[3, 2, 4], target=6", "output": "[1, 2]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([2, 7, 11, 15], 9) == [0, 1]"},
+      {"test_code": "assert solution([3, 2, 4], 6) == [1, 2]"},
+      {"test_code": "assert solution([3, 3], 6) == [0, 1]"},
+      {"test_code": "assert solution([1, 2, 3, 4], 7) == [2, 3]"},
+      {"test_code": "assert solution([-1, -2, -3, -4], -6) == [1, 3]"}
+    ],
+    "reference_solution": "def solution(nums: list, target: int) -> list:\n    seen = {}\n    for i, n in enumerate(nums):\n        complement = target - n\n        if complement in seen:\n            return sorted([seen[complement], i])\n        seen[n] = i"
+  },
+  {
+    "id": "easy_011",
+    "title": "Count Words",
+    "description": "Write a function `solution(s: str) -> int` that counts the number of words in a string. Words are separated by whitespace.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"hello world\"", "output": "2"},
+      {"input": "\"  spaces  between  \"", "output": "2"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('hello world') == 2"},
+      {"test_code": "assert solution('') == 0"},
+      {"test_code": "assert solution('one') == 1"},
+      {"test_code": "assert solution('  spaces  between  ') == 2"},
+      {"test_code": "assert solution('a b c d e') == 5"}
+    ],
+    "reference_solution": "def solution(s: str) -> int:\n    return len(s.split())"
+  },
+  {
+    "id": "easy_012",
+    "title": "Is Anagram",
+    "description": "Write a function `solution(s: str, t: str) -> bool` that returns True if t is an anagram of s, False otherwise. Case-sensitive.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"anagram\", \"nagaram\"", "output": "True"},
+      {"input": "\"rat\", \"car\"", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('anagram', 'nagaram') == True"},
+      {"test_code": "assert solution('rat', 'car') == False"},
+      {"test_code": "assert solution('', '') == True"},
+      {"test_code": "assert solution('ab', 'a') == False"},
+      {"test_code": "assert solution('listen', 'silent') == True"}
+    ],
+    "reference_solution": "def solution(s: str, t: str) -> bool:\n    from collections import Counter\n    return Counter(s) == Counter(t)"
+  },
+  {
+    "id": "easy_013",
+    "title": "Power of Two",
+    "description": "Write a function `solution(n: int) -> bool` that returns True if n is a power of two, False otherwise.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "16", "output": "True"},
+      {"input": "18", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(1) == True"},
+      {"test_code": "assert solution(16) == True"},
+      {"test_code": "assert solution(18) == False"},
+      {"test_code": "assert solution(0) == False"},
+      {"test_code": "assert solution(-4) == False"}
+    ],
+    "reference_solution": "def solution(n: int) -> bool:\n    if n <= 0:\n        return False\n    return (n & (n - 1)) == 0"
+  },
+  {
+    "id": "easy_014",
+    "title": "Factorial",
+    "description": "Write a function `solution(n: int) -> int` that returns the factorial of n. n >= 0.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "5", "output": "120"},
+      {"input": "0", "output": "1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(0) == 1"},
+      {"test_code": "assert solution(1) == 1"},
+      {"test_code": "assert solution(5) == 120"},
+      {"test_code": "assert solution(10) == 3628800"},
+      {"test_code": "assert solution(7) == 5040"}
+    ],
+    "reference_solution": "def solution(n: int) -> int:\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result"
+  },
+  {
+    "id": "easy_015",
+    "title": "List Intersection",
+    "description": "Write a function `solution(a: list, b: list) -> list` that returns the sorted intersection of two lists (elements present in both). No duplicates in result.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[1, 2, 3, 4], [3, 4, 5, 6]", "output": "[3, 4]"},
+      {"input": "[1, 1, 2], [1, 3]", "output": "[1]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1, 2, 3, 4], [3, 4, 5, 6]) == [3, 4]"},
+      {"test_code": "assert solution([], [1, 2]) == []"},
+      {"test_code": "assert solution([1, 1, 2], [1, 3]) == [1]"},
+      {"test_code": "assert solution([5, 4, 3], [3, 4, 5]) == [3, 4, 5]"},
+      {"test_code": "assert solution([1, 2], [3, 4]) == []"}
+    ],
+    "reference_solution": "def solution(a: list, b: list) -> list:\n    return sorted(set(a) & set(b))"
+  },
+  {
+    "id": "easy_016",
+    "title": "String Compression",
+    "description": "Write a function `solution(s: str) -> str` that compresses a string using run-length encoding. E.g. 'aaabbc' -> 'a3b2c1'. If compressed string is not shorter, return original.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "\"aaabbc\"", "output": "\"a3b2c1\""},
+      {"input": "\"abcd\"", "output": "\"abcd\""}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('aaabbc') == 'a3b2c1'"},
+      {"test_code": "assert solution('abcd') == 'abcd'"},
+      {"test_code": "assert solution('aaaaaa') == 'a6'"},
+      {"test_code": "assert solution('') == ''"},
+      {"test_code": "assert solution('aabbaabb') == 'aabbaabb'"}
+    ],
+    "reference_solution": "def solution(s: str) -> str:\n    if not s:\n        return s\n    compressed = []\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i-1]:\n            count += 1\n        else:\n            compressed.append(s[i-1] + str(count))\n            count = 1\n    compressed.append(s[-1] + str(count))\n    result = ''.join(compressed)\n    return result if len(result) < len(s) else s"
+  },
+  {
+    "id": "easy_017",
+    "title": "Rotate Array",
+    "description": "Write a function `solution(nums: list, k: int) -> list` that rotates the array to the right by k steps.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[1, 2, 3, 4, 5], k=2", "output": "[4, 5, 1, 2, 3]"},
+      {"input": "[1, 2, 3], k=4", "output": "[3, 1, 2]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]"},
+      {"test_code": "assert solution([1, 2, 3], 4) == [3, 1, 2]"},
+      {"test_code": "assert solution([1], 0) == [1]"},
+      {"test_code": "assert solution([1, 2], 2) == [1, 2]"},
+      {"test_code": "assert solution([1, 2, 3, 4, 5, 6, 7], 3) == [5, 6, 7, 1, 2, 3, 4]"}
+    ],
+    "reference_solution": "def solution(nums: list, k: int) -> list:\n    if not nums:\n        return nums\n    k = k % len(nums)\n    return nums[-k:] + nums[:-k] if k else nums[:]"
+  },
+  {
+    "id": "easy_018",
+    "title": "Is Prime",
+    "description": "Write a function `solution(n: int) -> bool` that returns True if n is a prime number, False otherwise.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "7", "output": "True"},
+      {"input": "10", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(2) == True"},
+      {"test_code": "assert solution(1) == False"},
+      {"test_code": "assert solution(7) == True"},
+      {"test_code": "assert solution(10) == False"},
+      {"test_code": "assert solution(97) == True"}
+    ],
+    "reference_solution": "def solution(n: int) -> bool:\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True"
+  },
+  {
+    "id": "easy_019",
+    "title": "Missing Number",
+    "description": "Write a function `solution(nums: list) -> int` that finds the missing number in a list containing n distinct numbers from 0 to n.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[3, 0, 1]", "output": "2"},
+      {"input": "[0, 1]", "output": "2"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([3, 0, 1]) == 2"},
+      {"test_code": "assert solution([0, 1]) == 2"},
+      {"test_code": "assert solution([0]) == 1"},
+      {"test_code": "assert solution([1, 0, 3, 4, 5]) == 2"},
+      {"test_code": "assert solution([9,6,4,2,3,5,7,0,1]) == 8"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)"
+  },
+  {
+    "id": "easy_020",
+    "title": "Majority Element",
+    "description": "Write a function `solution(nums: list) -> int` that finds the majority element (appears more than n/2 times) in a non-empty list. A majority element always exists.",
+    "difficulty": "easy",
+    "examples": [
+      {"input": "[3, 2, 3]", "output": "3"},
+      {"input": "[2, 2, 1, 1, 1, 2, 2]", "output": "2"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([3, 2, 3]) == 3"},
+      {"test_code": "assert solution([2, 2, 1, 1, 1, 2, 2]) == 2"},
+      {"test_code": "assert solution([1]) == 1"},
+      {"test_code": "assert solution([1, 1, 2]) == 1"},
+      {"test_code": "assert solution([5, 5, 5, 1, 2]) == 5"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    from collections import Counter\n    return Counter(nums).most_common(1)[0][0]"
+  },
+  {
+    "id": "medium_001",
+    "title": "Binary Search",
+    "description": "Write a function `solution(nums: list, target: int) -> int` that implements binary search and returns the index of target in a sorted list. Return -1 if not found.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[-1, 0, 3, 5, 9, 12], target=9", "output": "4"},
+      {"input": "[-1, 0, 3, 5, 9, 12], target=2", "output": "-1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([-1, 0, 3, 5, 9, 12], 9) == 4"},
+      {"test_code": "assert solution([-1, 0, 3, 5, 9, 12], 2) == -1"},
+      {"test_code": "assert solution([1], 1) == 0"},
+      {"test_code": "assert solution([1, 3, 5, 7, 9], 1) == 0"},
+      {"test_code": "assert solution([1, 3, 5, 7, 9], 9) == 4"}
+    ],
+    "reference_solution": "def solution(nums: list, target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1"
+  },
+  {
+    "id": "medium_002",
+    "title": "Merge Sort",
+    "description": "Write a function `solution(nums: list) -> list` that implements merge sort and returns the sorted list.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[5, 2, 4, 6, 1, 3]", "output": "[1, 2, 3, 4, 5, 6]"},
+      {"input": "[1]", "output": "[1]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([5, 2, 4, 6, 1, 3]) == [1, 2, 3, 4, 5, 6]"},
+      {"test_code": "assert solution([]) == []"},
+      {"test_code": "assert solution([1]) == [1]"},
+      {"test_code": "assert solution([3, 1, 2]) == [1, 2, 3]"},
+      {"test_code": "assert solution([-3, 1, -1, 0, 2]) == [-3, -1, 0, 1, 2]"}
+    ],
+    "reference_solution": "def solution(nums: list) -> list:\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    left = solution(nums[:mid])\n    right = solution(nums[mid:])\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i]); i += 1\n        else:\n            result.append(right[j]); j += 1\n    return result + left[i:] + right[j:]"
+  },
+  {
+    "id": "medium_003",
+    "title": "Valid Parentheses",
+    "description": "Write a function `solution(s: str) -> bool` that returns True if the string of brackets is valid. Valid means every open bracket has a matching close bracket in the correct order. Bracket types: (), [], {}.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "\"()[]{}\"", "output": "True"},
+      {"input": "\"([)]\"", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('()[]{}') == True"},
+      {"test_code": "assert solution('([)]') == False"},
+      {"test_code": "assert solution('{[]}') == True"},
+      {"test_code": "assert solution('') == True"},
+      {"test_code": "assert solution('(((') == False"}
+    ],
+    "reference_solution": "def solution(s: str) -> bool:\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for char in s:\n        if char in mapping:\n            top = stack.pop() if stack else '#'\n            if mapping[char] != top:\n                return False\n        else:\n            stack.append(char)\n    return not stack"
+  },
+  {
+    "id": "medium_004",
+    "title": "Matrix Transpose",
+    "description": "Write a function `solution(matrix: list) -> list` that returns the transpose of a 2D matrix (list of lists).",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[[1,2,3],[4,5,6],[7,8,9]]", "output": "[[1,4,7],[2,5,8],[3,6,9]]"},
+      {"input": "[[1,2],[3,4]]", "output": "[[1,3],[2,4]]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([[1,2,3],[4,5,6],[7,8,9]]) == [[1,4,7],[2,5,8],[3,6,9]]"},
+      {"test_code": "assert solution([[1,2],[3,4]]) == [[1,3],[2,4]]"},
+      {"test_code": "assert solution([[1]]) == [[1]]"},
+      {"test_code": "assert solution([[1,2,3],[4,5,6]]) == [[1,4],[2,5],[3,6]]"},
+      {"test_code": "assert solution([[1],[2],[3]]) == [[1,2,3]]"}
+    ],
+    "reference_solution": "def solution(matrix: list) -> list:\n    if not matrix:\n        return []\n    return [list(row) for row in zip(*matrix)]"
+  },
+  {
+    "id": "medium_005",
+    "title": "Fibonacci with Memoisation",
+    "description": "Write a function `solution(n: int) -> int` that returns the nth Fibonacci number using memoisation. F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2).",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "10", "output": "55"},
+      {"input": "0", "output": "0"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(0) == 0"},
+      {"test_code": "assert solution(1) == 1"},
+      {"test_code": "assert solution(10) == 55"},
+      {"test_code": "assert solution(20) == 6765"},
+      {"test_code": "assert solution(35) == 9227465"}
+    ],
+    "reference_solution": "def solution(n: int) -> int:\n    memo = {}\n    def fib(k):\n        if k in memo:\n            return memo[k]\n        if k <= 1:\n            return k\n        memo[k] = fib(k-1) + fib(k-2)\n        return memo[k]\n    return fib(n)"
+  },
+  {
+    "id": "medium_006",
+    "title": "Group Anagrams",
+    "description": "Write a function `solution(strs: list) -> list` that groups anagrams together from a list of strings. Each group should be sorted internally. The result list should be sorted by the first element of each group.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]", "output": "[[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]"},
+      {"input": "[\"\"]", "output": "[[\"\"]]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "result = solution(['eat','tea','tan','ate','nat','bat']); result = [sorted(g) for g in result]; result.sort(); assert result == [['ate','eat','tea'],['bat'],['nat','tan']]"},
+      {"test_code": "assert solution(['']) == [['']]"},
+      {"test_code": "assert solution(['a']) == [['a']]"},
+      {"test_code": "result = solution(['ab','ba','abc','bca','cab']); result = [sorted(g) for g in result]; result.sort(); assert result == [['ab','ba'],['abc','bca','cab']]"},
+      {"test_code": "assert len(solution(['eat','tea','tan','ate','nat','bat'])) == 3"}
+    ],
+    "reference_solution": "def solution(strs: list) -> list:\n    from collections import defaultdict\n    groups = defaultdict(list)\n    for s in strs:\n        key = tuple(sorted(s))\n        groups[key].append(s)\n    return sorted([sorted(v) for v in groups.values()])"
+  },
+  {
+    "id": "medium_007",
+    "title": "Maximum Subarray",
+    "description": "Write a function `solution(nums: list) -> int` that finds the contiguous subarray with the largest sum (Kadane's algorithm) and returns the sum.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[-2,1,-3,4,-1,2,1,-5,4]", "output": "6"},
+      {"input": "[1]", "output": "1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([-2,1,-3,4,-1,2,1,-5,4]) == 6"},
+      {"test_code": "assert solution([1]) == 1"},
+      {"test_code": "assert solution([-1,-2,-3]) == -1"},
+      {"test_code": "assert solution([5,4,-1,7,8]) == 23"},
+      {"test_code": "assert solution([1,2,3,4,5]) == 15"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    max_sum = current = nums[0]\n    for n in nums[1:]:\n        current = max(n, current + n)\n        max_sum = max(max_sum, current)\n    return max_sum"
+  },
+  {
+    "id": "medium_008",
+    "title": "Climbing Stairs",
+    "description": "Write a function `solution(n: int) -> int` that returns the number of distinct ways to climb n stairs if you can take 1 or 2 steps at a time.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "2", "output": "2"},
+      {"input": "3", "output": "3"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(1) == 1"},
+      {"test_code": "assert solution(2) == 2"},
+      {"test_code": "assert solution(3) == 3"},
+      {"test_code": "assert solution(5) == 8"},
+      {"test_code": "assert solution(10) == 89"}
+    ],
+    "reference_solution": "def solution(n: int) -> int:\n    if n <= 2:\n        return n\n    a, b = 1, 2\n    for _ in range(3, n + 1):\n        a, b = b, a + b\n    return b"
+  },
+  {
+    "id": "medium_009",
+    "title": "Unique Paths",
+    "description": "Write a function `solution(m: int, n: int) -> int` that returns the number of unique paths from top-left to bottom-right of an m x n grid, moving only right or down.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "m=3, n=7", "output": "28"},
+      {"input": "m=3, n=2", "output": "3"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution(3, 7) == 28"},
+      {"test_code": "assert solution(3, 2) == 3"},
+      {"test_code": "assert solution(1, 1) == 1"},
+      {"test_code": "assert solution(2, 2) == 2"},
+      {"test_code": "assert solution(7, 3) == 28"}
+    ],
+    "reference_solution": "def solution(m: int, n: int) -> int:\n    dp = [[1] * n for _ in range(m)]\n    for i in range(1, m):\n        for j in range(1, n):\n            dp[i][j] = dp[i-1][j] + dp[i][j-1]\n    return dp[m-1][n-1]"
+  },
+  {
+    "id": "medium_010",
+    "title": "Product of Array Except Self",
+    "description": "Write a function `solution(nums: list) -> list` that returns an array where each element is the product of all elements except itself. Do not use division.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[1,2,3,4]", "output": "[24,12,8,6]"},
+      {"input": "[-1,1,0,-3,3]", "output": "[0,0,9,0,0]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,2,3,4]) == [24,12,8,6]"},
+      {"test_code": "assert solution([2,3]) == [3,2]"},
+      {"test_code": "assert solution([-1,1,0,-3,3]) == [0,0,9,0,0]"},
+      {"test_code": "assert solution([1,1,1,1]) == [1,1,1,1]"},
+      {"test_code": "assert solution([2,2,2,2]) == [8,8,8,8]"}
+    ],
+    "reference_solution": "def solution(nums: list) -> list:\n    n = len(nums)\n    result = [1] * n\n    prefix = 1\n    for i in range(n):\n        result[i] = prefix\n        prefix *= nums[i]\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        result[i] *= suffix\n        suffix *= nums[i]\n    return result"
+  },
+  {
+    "id": "medium_011",
+    "title": "House Robber",
+    "description": "Write a function `solution(nums: list) -> int` that finds the maximum amount you can rob from houses in a row without robbing two adjacent houses.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[1,2,3,1]", "output": "4"},
+      {"input": "[2,7,9,3,1]", "output": "12"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,2,3,1]) == 4"},
+      {"test_code": "assert solution([2,7,9,3,1]) == 12"},
+      {"test_code": "assert solution([0]) == 0"},
+      {"test_code": "assert solution([1,2]) == 2"},
+      {"test_code": "assert solution([2,1,1,2]) == 4"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    if not nums:\n        return 0\n    prev2, prev1 = 0, 0\n    for n in nums:\n        prev2, prev1 = prev1, max(prev1, prev2 + n)\n    return prev1"
+  },
+  {
+    "id": "medium_012",
+    "title": "Jump Game",
+    "description": "Write a function `solution(nums: list) -> bool` that returns True if you can reach the last index starting from the first. Each element represents your maximum jump length.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[2,3,1,1,4]", "output": "True"},
+      {"input": "[3,2,1,0,4]", "output": "False"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([2,3,1,1,4]) == True"},
+      {"test_code": "assert solution([3,2,1,0,4]) == False"},
+      {"test_code": "assert solution([0]) == True"},
+      {"test_code": "assert solution([1,0]) == True"},
+      {"test_code": "assert solution([0,1]) == False"}
+    ],
+    "reference_solution": "def solution(nums: list) -> bool:\n    max_reach = 0\n    for i, n in enumerate(nums):\n        if i > max_reach:\n            return False\n        max_reach = max(max_reach, i + n)\n    return True"
+  },
+  {
+    "id": "medium_013",
+    "title": "Find All Duplicates",
+    "description": "Write a function `solution(nums: list) -> list` that finds all elements that appear twice in an array of integers where 1 <= nums[i] <= n. Return the result in sorted order.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[4,3,2,7,8,2,3,1]", "output": "[2,3]"},
+      {"input": "[1,1,2]", "output": "[1]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([4,3,2,7,8,2,3,1]) == [2,3]"},
+      {"test_code": "assert solution([1,1,2]) == [1]"},
+      {"test_code": "assert solution([1]) == []"},
+      {"test_code": "assert solution([2,1,2,1]) == [1,2]"},
+      {"test_code": "assert solution([3,1,3,2,2,1]) == [1,2,3]"}
+    ],
+    "reference_solution": "def solution(nums: list) -> list:\n    from collections import Counter\n    return sorted(k for k, v in Counter(nums).items() if v == 2)"
+  },
+  {
+    "id": "medium_014",
+    "title": "Spiral Matrix",
+    "description": "Write a function `solution(matrix: list) -> list` that returns all elements of an m x n matrix in spiral order.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[[1,2,3],[4,5,6],[7,8,9]]", "output": "[1,2,3,6,9,8,7,4,5]"},
+      {"input": "[[1,2],[3,4]]", "output": "[1,2,4,3]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]"},
+      {"test_code": "assert solution([[1,2],[3,4]]) == [1,2,4,3]"},
+      {"test_code": "assert solution([[1]]) == [1]"},
+      {"test_code": "assert solution([[1,2,3,4]]) == [1,2,3,4]"},
+      {"test_code": "assert solution([[1],[2],[3],[4]]) == [1,2,3,4]"}
+    ],
+    "reference_solution": "def solution(matrix: list) -> list:\n    result = []\n    while matrix:\n        result += matrix.pop(0)\n        if matrix and matrix[0]:\n            for row in matrix:\n                result.append(row.pop())\n        if matrix:\n            result += matrix.pop()[::-1]\n        if matrix and matrix[0]:\n            for row in matrix[::-1]:\n                result.append(row.pop(0))\n    return result"
+  },
+  {
+    "id": "medium_015",
+    "title": "Longest Consecutive Sequence",
+    "description": "Write a function `solution(nums: list) -> int` that returns the length of the longest consecutive elements sequence in O(n) time.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[100,4,200,1,3,2]", "output": "4"},
+      {"input": "[0,3,7,2,5,8,4,6,0,1]", "output": "9"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([100,4,200,1,3,2]) == 4"},
+      {"test_code": "assert solution([0,3,7,2,5,8,4,6,0,1]) == 9"},
+      {"test_code": "assert solution([]) == 0"},
+      {"test_code": "assert solution([1,2,3,4,5]) == 5"},
+      {"test_code": "assert solution([1,3,5,7]) == 1"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    num_set = set(nums)\n    best = 0\n    for n in num_set:\n        if n - 1 not in num_set:\n            length = 1\n            while n + length in num_set:\n                length += 1\n            best = max(best, length)\n    return best"
+  },
+  {
+    "id": "medium_016",
+    "title": "Container With Most Water",
+    "description": "Write a function `solution(height: list) -> int` that finds two lines that together with the x-axis form a container that holds the most water. Return the maximum water amount.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[1,8,6,2,5,4,8,3,7]", "output": "49"},
+      {"input": "[1,1]", "output": "1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,8,6,2,5,4,8,3,7]) == 49"},
+      {"test_code": "assert solution([1,1]) == 1"},
+      {"test_code": "assert solution([4,3,2,1,4]) == 16"},
+      {"test_code": "assert solution([1,2,1]) == 2"},
+      {"test_code": "assert solution([2,3,4,5,18,17,6]) == 17"}
+    ],
+    "reference_solution": "def solution(height: list) -> int:\n    left, right = 0, len(height) - 1\n    max_water = 0\n    while left < right:\n        water = min(height[left], height[right]) * (right - left)\n        max_water = max(max_water, water)\n        if height[left] < height[right]:\n            left += 1\n        else:\n            right -= 1\n    return max_water"
+  },
+  {
+    "id": "medium_017",
+    "title": "3Sum",
+    "description": "Write a function `solution(nums: list) -> list` that finds all unique triplets in the array that sum to zero. Each triplet must be sorted. Result list should be sorted.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[-1,0,1,2,-1,-4]", "output": "[[-1,-1,2],[-1,0,1]]"},
+      {"input": "[0,0,0]", "output": "[[0,0,0]]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([-1,0,1,2,-1,-4]) == [[-1,-1,2],[-1,0,1]]"},
+      {"test_code": "assert solution([0,0,0]) == [[0,0,0]]"},
+      {"test_code": "assert solution([]) == []"},
+      {"test_code": "assert solution([1,2,-2,-1]) == []"},
+      {"test_code": "assert len(solution([-2,0,0,2,2])) == 1"}
+    ],
+    "reference_solution": "def solution(nums: list) -> list:\n    nums.sort()\n    result = []\n    for i in range(len(nums) - 2):\n        if i > 0 and nums[i] == nums[i-1]:\n            continue\n        left, right = i + 1, len(nums) - 1\n        while left < right:\n            total = nums[i] + nums[left] + nums[right]\n            if total == 0:\n                result.append([nums[i], nums[left], nums[right]])\n                while left < right and nums[left] == nums[left+1]: left += 1\n                while left < right and nums[right] == nums[right-1]: right -= 1\n                left += 1; right -= 1\n            elif total < 0:\n                left += 1\n            else:\n                right -= 1\n    return result"
+  },
+  {
+    "id": "medium_018",
+    "title": "Top K Frequent Elements",
+    "description": "Write a function `solution(nums: list, k: int) -> list` that returns the k most frequent elements. Result should be sorted in descending order of frequency, ties broken by value (descending).",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[1,1,1,2,2,3], k=2", "output": "[1,2]"},
+      {"input": "[1], k=1", "output": "[1]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,1,1,2,2,3], 2) == [1,2]"},
+      {"test_code": "assert solution([1], 1) == [1]"},
+      {"test_code": "assert solution([1,2], 2) in [[1,2],[2,1]]"},
+      {"test_code": "assert 1 in solution([1,1,2,2,3], 2) and 2 in solution([1,1,2,2,3], 2)"},
+      {"test_code": "assert solution([4,1,1,1,2,2,3], 1) == [1]"}
+    ],
+    "reference_solution": "def solution(nums: list, k: int) -> list:\n    from collections import Counter\n    return [x for x, _ in Counter(nums).most_common(k)]"
+  },
+  {
+    "id": "medium_019",
+    "title": "Find Peak Element",
+    "description": "Write a function `solution(nums: list) -> int` that finds a peak element (greater than its neighbors) and returns its index. Use O(log n) time. If multiple peaks exist, return any.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "[1,2,3,1]", "output": "2"},
+      {"input": "[1,2,1,3,5,6,4]", "output": "5"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert nums[solution(nums := [1,2,3,1])] == 3"},
+      {"test_code": "i = solution([1,2,1,3,5,6,4]); assert i in [1, 5]"},
+      {"test_code": "assert solution([1]) == 0"},
+      {"test_code": "assert solution([1,2]) == 1"},
+      {"test_code": "assert solution([3,2,1]) == 0"}
+    ],
+    "reference_solution": "def solution(nums: list) -> int:\n    left, right = 0, len(nums) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if nums[mid] < nums[mid + 1]:\n            left = mid + 1\n        else:\n            right = mid\n    return left"
+  },
+  {
+    "id": "medium_020",
+    "title": "Decode String",
+    "description": "Write a function `solution(s: str) -> str` that decodes an encoded string. The encoding rule is: k[encoded_string], where encoded_string inside brackets is repeated k times.",
+    "difficulty": "medium",
+    "examples": [
+      {"input": "\"3[a]2[bc]\"", "output": "\"aaabcbc\""},
+      {"input": "\"3[a2[c]]\"", "output": "\"accaccacc\""}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('3[a]2[bc]') == 'aaabcbc'"},
+      {"test_code": "assert solution('3[a2[c]]') == 'accaccacc'"},
+      {"test_code": "assert solution('2[abc]3[cd]ef') == 'abcabccdcdcdef'"},
+      {"test_code": "assert solution('abc') == 'abc'"},
+      {"test_code": "assert solution('10[a]') == 'aaaaaaaaaa'"}
+    ],
+    "reference_solution": "def solution(s: str) -> str:\n    stack = []\n    current_str = ''\n    current_num = 0\n    for char in s:\n        if char.isdigit():\n            current_num = current_num * 10 + int(char)\n        elif char == '[':\n            stack.append((current_str, current_num))\n            current_str, current_num = '', 0\n        elif char == ']':\n            prev_str, num = stack.pop()\n            current_str = prev_str + current_str * num\n        else:\n            current_str += char\n    return current_str"
+  },
+  {
+    "id": "hard_001",
+    "title": "Longest Common Subsequence",
+    "description": "Write a function `solution(text1: str, text2: str) -> int` that returns the length of the longest common subsequence of two strings.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "\"abcde\", \"ace\"", "output": "3"},
+      {"input": "\"abc\", \"abc\"", "output": "3"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('abcde', 'ace') == 3"},
+      {"test_code": "assert solution('abc', 'abc') == 3"},
+      {"test_code": "assert solution('abc', 'def') == 0"},
+      {"test_code": "assert solution('', 'abc') == 0"},
+      {"test_code": "assert solution('oxcpqrsvwf', 'shmtulqrypy') == 2"}
+    ],
+    "reference_solution": "def solution(text1: str, text2: str) -> int:\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]"
+  },
+  {
+    "id": "hard_002",
+    "title": "Word Break",
+    "description": "Write a function `solution(s: str, wordDict: list) -> bool` that returns True if s can be segmented into space-separated words from wordDict.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "\"leetcode\", [\"leet\",\"code\"]", "output": "True"},
+      {"input": "\"applepenapple\", [\"apple\",\"pen\"]", "output": "True"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('leetcode', ['leet','code']) == True"},
+      {"test_code": "assert solution('applepenapple', ['apple','pen']) == True"},
+      {"test_code": "assert solution('catsandog', ['cats','dog','sand','and','cat']) == False"},
+      {"test_code": "assert solution('', ['a']) == True"},
+      {"test_code": "assert solution('aaaaaaa', ['aaa','aaaa']) == True"}
+    ],
+    "reference_solution": "def solution(s: str, wordDict: list) -> bool:\n    word_set = set(wordDict)\n    dp = [False] * (len(s) + 1)\n    dp[0] = True\n    for i in range(1, len(s) + 1):\n        for j in range(i):\n            if dp[j] and s[j:i] in word_set:\n                dp[i] = True\n                break\n    return dp[len(s)]"
+  },
+  {
+    "id": "hard_003",
+    "title": "Coin Change",
+    "description": "Write a function `solution(coins: list, amount: int) -> int` that returns the minimum number of coins needed to make up the amount, or -1 if it cannot be made.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[1,2,5], amount=11", "output": "3"},
+      {"input": "[2], amount=3", "output": "-1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,2,5], 11) == 3"},
+      {"test_code": "assert solution([2], 3) == -1"},
+      {"test_code": "assert solution([1], 0) == 0"},
+      {"test_code": "assert solution([186,419,83,408], 6249) == 20"},
+      {"test_code": "assert solution([1,5,10,25], 30) == 2"}
+    ],
+    "reference_solution": "def solution(coins: list, amount: int) -> int:\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for x in range(coin, amount + 1):\n            dp[x] = min(dp[x], dp[x - coin] + 1)\n    return dp[amount] if dp[amount] != float('inf') else -1"
+  },
+  {
+    "id": "hard_004",
+    "title": "Number of Islands",
+    "description": "Write a function `solution(grid: list) -> int` that counts the number of islands in a 2D grid of '1's (land) and '0's (water). An island is surrounded by water and formed by connecting adjacent lands horizontally or vertically.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"0\",\"0\",\"1\"]]", "output": "2"},
+      {"input": "[[\"1\",\"1\",\"1\"],[\"0\",\"1\",\"0\"],[\"1\",\"1\",\"1\"]]", "output": "1"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([['1','1','0'],['0','1','0'],['0','0','1']]) == 2"},
+      {"test_code": "assert solution([['1','1','1'],['0','1','0'],['1','1','1']]) == 1"},
+      {"test_code": "assert solution([['0']]) == 0"},
+      {"test_code": "assert solution([['1']]) == 1"},
+      {"test_code": "assert solution([['1','0','1'],['0','0','0'],['1','0','1']]) == 4"}
+    ],
+    "reference_solution": "def solution(grid: list) -> int:\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    count = 0\n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':\n            return\n        grid[r][c] = '0'\n        dfs(r+1,c); dfs(r-1,c); dfs(r,c+1); dfs(r,c-1)\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1':\n                dfs(r, c)\n                count += 1\n    return count"
+  },
+  {
+    "id": "hard_005",
+    "title": "Trapping Rain Water",
+    "description": "Write a function `solution(height: list) -> int` that computes how much rain water can be trapped after raining, given an elevation map.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[0,1,0,2,1,0,1,3,2,1,2,1]", "output": "6"},
+      {"input": "[4,2,0,3,2,5]", "output": "9"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([0,1,0,2,1,0,1,3,2,1,2,1]) == 6"},
+      {"test_code": "assert solution([4,2,0,3,2,5]) == 9"},
+      {"test_code": "assert solution([]) == 0"},
+      {"test_code": "assert solution([3,0,2,0,4]) == 7"},
+      {"test_code": "assert solution([1,0,1]) == 1"}
+    ],
+    "reference_solution": "def solution(height: list) -> int:\n    if not height:\n        return 0\n    left, right = 0, len(height) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if height[left] < height[right]:\n            if height[left] >= left_max:\n                left_max = height[left]\n            else:\n                water += left_max - height[left]\n            left += 1\n        else:\n            if height[right] >= right_max:\n                right_max = height[right]\n            else:\n                water += right_max - height[right]\n            right -= 1\n    return water"
+  },
+  {
+    "id": "hard_006",
+    "title": "Edit Distance",
+    "description": "Write a function `solution(word1: str, word2: str) -> int` that returns the minimum number of operations (insert, delete, replace) required to convert word1 to word2.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "\"horse\", \"ros\"", "output": "3"},
+      {"input": "\"intention\", \"execution\"", "output": "5"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('horse', 'ros') == 3"},
+      {"test_code": "assert solution('intention', 'execution') == 5"},
+      {"test_code": "assert solution('', '') == 0"},
+      {"test_code": "assert solution('abc', '') == 3"},
+      {"test_code": "assert solution('', 'abc') == 3"}
+    ],
+    "reference_solution": "def solution(word1: str, word2: str) -> int:\n    m, n = len(word1), len(word2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1): dp[i][0] = i\n    for j in range(n + 1): dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if word1[i-1] == word2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]"
+  },
+  {
+    "id": "hard_007",
+    "title": "Regular Expression Matching",
+    "description": "Write a function `solution(s: str, p: str) -> bool` that implements regular expression matching with '.' (matches any single character) and '*' (matches zero or more of the preceding element).",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "\"aa\", \"a*\"", "output": "True"},
+      {"input": "\"ab\", \".*\"", "output": "True"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution('aa', 'a*') == True"},
+      {"test_code": "assert solution('ab', '.*') == True"},
+      {"test_code": "assert solution('aab', 'c*a*b') == True"},
+      {"test_code": "assert solution('mississippi', 'mis*is*p*.') == False"},
+      {"test_code": "assert solution('', '.*') == True"}
+    ],
+    "reference_solution": "def solution(s: str, p: str) -> bool:\n    m, n = len(s), len(p)\n    dp = [[False] * (n + 1) for _ in range(m + 1)]\n    dp[0][0] = True\n    for j in range(2, n + 1):\n        if p[j-1] == '*':\n            dp[0][j] = dp[0][j-2]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if p[j-1] == '*':\n                dp[i][j] = dp[i][j-2]\n                if p[j-2] == '.' or p[j-2] == s[i-1]:\n                    dp[i][j] = dp[i][j] or dp[i-1][j]\n            elif p[j-1] == '.' or p[j-1] == s[i-1]:\n                dp[i][j] = dp[i-1][j-1]\n    return dp[m][n]"
+  },
+  {
+    "id": "hard_008",
+    "title": "Largest Rectangle in Histogram",
+    "description": "Write a function `solution(heights: list) -> int` that finds the largest rectangle area in a histogram.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[2,1,5,6,2,3]", "output": "10"},
+      {"input": "[2,4]", "output": "4"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([2,1,5,6,2,3]) == 10"},
+      {"test_code": "assert solution([2,4]) == 4"},
+      {"test_code": "assert solution([1]) == 1"},
+      {"test_code": "assert solution([1,1]) == 2"},
+      {"test_code": "assert solution([6,7,5,2,4,5,9,3]) == 16"}
+    ],
+    "reference_solution": "def solution(heights: list) -> int:\n    stack = []\n    max_area = 0\n    for i, h in enumerate(heights + [0]):\n        start = i\n        while stack and stack[-1][1] > h:\n            idx, height = stack.pop()\n            max_area = max(max_area, height * (i - idx))\n            start = idx\n        stack.append((start, h))\n    return max_area"
+  },
+  {
+    "id": "hard_009",
+    "title": "Serialize and Deserialize Binary Tree",
+    "description": "Write a function `solution(values: list) -> list` that takes a level-order representation of a binary tree (with None for missing nodes), serializes it to a string, deserializes back to a tree, and returns the level-order traversal. Use None to represent missing nodes in input/output.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[1, 2, 3, 4, 5]", "output": "[1, 2, 3, 4, 5]"},
+      {"input": "[1, None, 2, None, None, 3]", "output": "[1, None, 2, None, None, 3]"}
+    ],
+    "hidden_tests": [
+      {"test_code": "assert solution([1,2,3,4,5]) == [1,2,3,4,5]"},
+      {"test_code": "assert solution([]) == []"},
+      {"test_code": "assert solution([1]) == [1]"},
+      {"test_code": "assert solution([1,2,3,None,None,4,5]) == [1,2,3,None,None,4,5]"},
+      {"test_code": "assert solution([1,None,2]) == [1,None,2]"}
+    ],
+    "reference_solution": "def solution(values: list) -> list:\n    if not values:\n        return []\n    from collections import deque\n    class Node:\n        def __init__(self, val):\n            self.val = val\n            self.left = self.right = None\n    root = Node(values[0]) if values[0] is not None else None\n    q = deque([root])\n    i = 1\n    while q and i < len(values):\n        node = q.popleft()\n        if node is None:\n            if i < len(values): i += 1\n            if i < len(values): i += 1\n            continue\n        if i < len(values):\n            node.left = Node(values[i]) if values[i] is not None else None\n            q.append(node.left)\n            i += 1\n        if i < len(values):\n            node.right = Node(values[i]) if values[i] is not None else None\n            q.append(node.right)\n            i += 1\n    result = []\n    q = deque([root])\n    while q:\n        node = q.popleft()\n        if node:\n            result.append(node.val)\n            q.append(node.left)\n            q.append(node.right)\n        else:\n            result.append(None)\n    while result and result[-1] is None:\n        result.pop()\n    return result"
+  },
+  {
+    "id": "hard_010",
+    "title": "Alien Dictionary",
+    "description": "Write a function `solution(words: list) -> str` that derives the order of characters in an alien language from a sorted list of words. Return the characters in alien alphabetical order. If the order is invalid, return ''.",
+    "difficulty": "hard",
+    "examples": [
+      {"input": "[\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]", "output": "\"wertf\""},
+      {"input": "[\"z\",\"x\",\"z\"]", "output": "\"\""}
+    ],
+    "hidden_tests": [
+      {"test_code": "result = solution(['wrt','wrf','er','ett','rftt']); assert set(result) == set('wertf') and len(result) == 5"},
+      {"test_code": "assert solution(['z','x','z']) == ''"},
+      {"test_code": "assert solution(['z','x']) in ['zx', 'z'] or 'z' in solution(['z','x'])"},
+      {"test_code": "assert solution(['a']) == 'a'"},
+      {"test_code": "result = solution(['ab','adc']); assert result.index('b') < result.index('d')"}
+    ],
+    "reference_solution": "def solution(words: list) -> str:\n    from collections import defaultdict, deque\n    chars = set(''.join(words))\n    graph = defaultdict(set)\n    in_degree = {c: 0 for c in chars}\n    for i in range(len(words) - 1):\n        w1, w2 = words[i], words[i+1]\n        min_len = min(len(w1), len(w2))\n        if len(w1) > len(w2) and w1[:min_len] == w2[:min_len]:\n            return ''\n        for j in range(min_len):\n            if w1[j] != w2[j]:\n                if w2[j] not in graph[w1[j]]:\n                    graph[w1[j]].add(w2[j])\n                    in_degree[w2[j]] += 1\n                break\n    q = deque([c for c in chars if in_degree[c] == 0])\n    result = []\n    while q:\n        c = q.popleft()\n        result.append(c)\n        for nei in graph[c]:\n            in_degree[nei] -= 1\n            if in_degree[nei] == 0:\n                q.append(nei)\n    return ''.join(result) if len(result) == len(chars) else ''"
+  }
+]

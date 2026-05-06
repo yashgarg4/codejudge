@@ -1,0 +1,322 @@
+[
+  {
+    "problem_id": "easy_001",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str) -> str:\n    return s[::-1]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The solution utilizes Python's idiomatic slicing syntax to achieve optimal performance and perfect readability with minimal code.",
+      "correctness": "The submitted solution is functionally identical to the reference solution."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:48:45.209091"
+  },
+  {
+    "problem_id": "easy_002",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list) -> int:\n    return sum(nums)",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The function utilizes Python's built-in, highly optimized `sum()` function, which is the most readable, efficient, and idiomatic way to handle this task while correctly managing empty lists and numeric types.",
+      "correctness": "The submitted solution is functionally identical to the reference solution."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:51:46.356769"
+  },
+  {
+    "problem_id": "easy_003",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(n: int) -> list:\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly readable and efficient, though it could be slightly improved by handling non-positive integer inputs to ensure robustness.",
+      "correctness": "The submitted solution is functionally identical to the reference solution, as checking for divisibility by 3 and 5 simultaneously is mathematically equivalent to checking for divisibility by 15."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:52:30.611008"
+  },
+  {
+    "problem_id": "easy_004",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str) -> bool:\n    s = s.lower()\n    return s == s[::-1]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly readable and efficient, though it could be improved by explicitly handling non-alphanumeric characters to better align with standard palindrome definitions.",
+      "correctness": "The submitted solution is identical to the reference solution and correctly implements the palindrome check while ignoring case."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:54:06.853424"
+  },
+  {
+    "problem_id": "easy_005",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str) -> int:\n    vowels = set(\"aeiouAEIOU\")\n    count = 0\n    for char in s:\n        if char in vowels:\n            count += 1\n    return count",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly readable, efficient, and handles all edge cases correctly, though it could be slightly more concise using a generator expression.",
+      "correctness": "The submitted solution is functionally correct, handles case-insensitivity properly, and achieves the same result as the reference solution."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:55:01.945365"
+  },
+  {
+    "problem_id": "easy_006",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nested: list) -> list:\n    flat_list = []\n    for sublist in nested:\n        for item in sublist:\n            flat_list.append(item)\n    return flat_list",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 75.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.95,
+    "judge_reasoning": {
+      "quality": "The function is efficient and readable, but it fails to handle non-list elements or empty inputs within the nested structure, which would cause a TypeError.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly flattens a one-level nested list."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:55:46.386110"
+  },
+  {
+    "problem_id": "easy_007",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(celsius: float) -> float:\n    fahrenheit = (celsius * 9 / 5) + 32\n    return round(float(fahrenheit), 2)",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is clean and efficient, though the explicit `float()` cast inside the `round()` function is redundant.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly implements the conversion formula with the required rounding."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:58:00.118874"
+  },
+  {
+    "problem_id": "easy_008",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list) -> int:\n    max_val = nums[0]\n    for num in nums:\n        if num > max_val:\n            max_val = num\n    return max_val",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly readable, efficient, and correct, though it could be slightly improved by iterating from the second element to avoid an unnecessary comparison.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly identifies the maximum value without using the built-in max() function."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:58:51.436497"
+  },
+  {
+    "problem_id": "easy_009",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list) -> list:\n    seen = set()\n    result = []\n    for item in nums:\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    return result",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The implementation is optimal in terms of time complexity, handles all edge cases correctly, and uses clear, idiomatic Python.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly preserves the original order while removing duplicates."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T20:59:59.212439"
+  },
+  {
+    "problem_id": "easy_010",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list, target: int) -> list:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return sorted([seen[complement], i])\n        seen[num] = i\n    return []",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly efficient and readable, though the `sorted()` call is technically redundant because the index `i` is always greater than `seen[complement]`, meaning `[seen[complement], i]` is already in ascending order.",
+      "correctness": "The submitted solution is functionally identical to the reference solution, with the addition of a return statement that is never reached due to the problem guarantee."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:00:44.166089"
+  },
+  {
+    "problem_id": "easy_011",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str) -> int:\n    return len(s.split())",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The solution is idiomatic, handles all edge cases (including multiple spaces and empty strings) correctly, and achieves optimal O(n) time complexity with maximum conciseness.",
+      "correctness": "The submitted solution is identical to the reference solution and correctly handles whitespace-separated words."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:01:31.309131"
+  },
+  {
+    "problem_id": "easy_012",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str, t: str) -> bool:\n    if len(s) != len(t):\n        return False\n    \n    count = {}\n    for char in s:\n        count[char] = count.get(char, 0) + 1\n        \n    for char in t:\n        if char not in count or count[char] == 0:\n            return False\n        count[char] -= 1\n        \n    return True",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The implementation is highly efficient and readable, though it could be slightly improved by using `collections.Counter` for more idiomatic Python code.",
+      "correctness": "The submitted solution is functionally correct, efficient, and handles the anagram logic properly using a frequency dictionary."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:10:10.953663"
+  },
+  {
+    "problem_id": "easy_013",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(n: int) -> bool:\n    return n > 0 and (n & (n - 1)) == 0",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The solution is idiomatic, handles all edge cases correctly, operates in constant time, and uses the most efficient bitwise approach possible.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and uses a more concise, idiomatic approach."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:11:12.728038"
+  },
+  {
+    "problem_id": "easy_014",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(n: int) -> int:\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The code is idiomatic, handles edge cases correctly, operates with optimal linear time complexity, and maintains perfect readability.",
+      "correctness": "The submitted solution is functionally identical to the reference solution because the loop range starting at 2 correctly handles the base cases of 0 and 1 while providing the same result for all n >= 0."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:13:00.025526"
+  },
+  {
+    "problem_id": "easy_015",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(a: list, b: list) -> list:\n    return sorted(list(set(a) & set(b)))",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The solution is idiomatic, handles all edge cases correctly, achieves optimal O(N log N) time complexity, and is perfectly concise.",
+      "correctness": "The submitted solution is functionally identical to the reference solution, as the `sorted()` function accepts any iterable and automatically converts it to a list during the sorting process."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:13:47.832496"
+  },
+  {
+    "problem_id": "easy_016",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(s: str) -> str:\n    if not s:\n        return s\n    \n    compressed = []\n    count = 1\n    \n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            compressed.append(s[i - 1] + str(count))\n            count = 1\n    \n    compressed.append(s[-1] + str(count))\n    \n    result = \"\".join(compressed)\n    \n    return result if len(result) < len(s) else s",
+    "execution_score": 0.5,
+    "test_pass_rate": 0.8,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.78,
+    "judge_reasoning": {
+      "quality": "The code is highly efficient and readable, though it could be slightly improved by using `itertools.groupby` to reduce boilerplate logic.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly implements the run-length encoding logic."
+    },
+    "error_message": "Traceback (most recent call last):\n  File \"C:\\Users\\YASH2~1.GAR\\AppData\\Local\\Temp\\tmpcs84q2fz.py\", line 21, in <module>\n    assert solution('aaabbc') == 'a3b2c1'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "timestamp": "2026-05-04T21:15:25.301661"
+  },
+  {
+    "problem_id": "easy_017",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list, k: int) -> list:\n    if not nums:\n        return nums\n    \n    n = len(nums)\n    k = k % n\n    \n    if k == 0:\n        return nums\n        \n    return nums[-k:] + nums[:-k]",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 95.0,
+    "correctness_score": 100.0,
+    "composite_score": 0.99,
+    "judge_reasoning": {
+      "quality": "The code is highly readable, handles edge cases correctly, and uses an efficient slicing approach, though it technically returns a new list rather than modifying the input in-place as is often expected for this classic problem.",
+      "correctness": "The submitted solution is functionally identical to the reference solution and correctly handles all edge cases, including empty lists and rotations where k is a multiple of the list length."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:16:56.675366"
+  },
+  {
+    "problem_id": "easy_018",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The implementation is highly efficient, handles all edge cases correctly, and uses clear, idiomatic logic for primality testing.",
+      "correctness": "The submitted solution is a more efficient implementation of the primality test that correctly handles all edge cases and produces the same results as the reference solution."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:18:14.385075"
+  },
+  {
+    "problem_id": "easy_019",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list) -> int:\n    n = len(nums)\n    expected_sum = n * (n + 1) // 2\n    actual_sum = sum(nums)\n    return expected_sum - actual_sum",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The solution is mathematically optimal, highly readable, and correctly handles all edge cases including the smallest possible input.",
+      "correctness": "The submitted solution is mathematically and logically identical to the reference solution, merely using more descriptive variable names."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:18:56.910837"
+  },
+  {
+    "problem_id": "easy_020",
+    "model_name": "gemini-3.1-flash-lite-preview",
+    "generated_code": "def solution(nums: list) -> int:\n    candidate = None\n    count = 0\n    \n    for num in nums:\n        if count == 0:\n            candidate = num\n            count = 1\n        elif num == candidate:\n            count += 1\n        else:\n            count -= 1\n            \n    return candidate",
+    "execution_score": 1.0,
+    "test_pass_rate": 1.0,
+    "quality_score": 100.0,
+    "correctness_score": 100.0,
+    "composite_score": 1.0,
+    "judge_reasoning": {
+      "quality": "The implementation correctly and optimally utilizes the Boyer-Moore Voting Algorithm to achieve O(n) time and O(1) space complexity with perfect readability.",
+      "correctness": "The submitted solution implements the Boyer-Moore Voting Algorithm, which is an optimal O(n) time and O(1) space approach to finding the majority element."
+    },
+    "error_message": "",
+    "timestamp": "2026-05-04T21:20:02.216607"
+  }
+]

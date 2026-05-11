@@ -5,7 +5,7 @@ import asyncio
 import sys
 from pathlib import Path
 
-# Allow running from repo root or scripts/ directory
+# Allow running from repo root or scripts/directory
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from dotenv import load_dotenv

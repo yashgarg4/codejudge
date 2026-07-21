@@ -884,7 +884,7 @@
   {
     "id": "hard_010",
     "title": "Alien Dictionary",
-    "description": "Write a function `solution(words: list) -> str` that derives the order of characters in an alien language from a sorted list of words. Return the characters in alien alphabetical order. If the order is invalid, return ''.",
+    "description": "Write a function `solution(words: list) -> str` that derives order of characters in alien language from a sorted list of words. Return the characters in alien alphabetical order. If the order is invalid, return ''.",
     "difficulty": "hard",
     "examples": [
       {"input": "[\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]", "output": "\"wertf\""},
